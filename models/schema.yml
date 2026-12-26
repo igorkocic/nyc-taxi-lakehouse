@@ -1,0 +1,12 @@
+version: 2
+models:
+  - name: stg_trips
+    columns:
+      - {name: pickup_at, data_tests: [not_null]}
+      - {name: total_amount, data_tests: [not_null]}
+  - name: daily_revenue
+    columns:
+      - {name: pickup_date, data_tests: [not_null, unique]}
+  - name: zone_revenue
+    columns:
+      - {name: pickup_zone_id, data_tests: [not_null, unique]}

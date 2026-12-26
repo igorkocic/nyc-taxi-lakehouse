@@ -1,0 +1,29 @@
+name: pipeline
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      month:
+        description: Real TLC month to load (YYYY-MM)
+        default: "2026-01"
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Ingest sample
+        if: github.event_name != 'workflow_dispatch'
+        run: python ingest.py --sample
+      - name: Ingest real month
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          MONTH: ${{ inputs.month }}
+        run: python ingest.py --month "$MONTH"
+      - run: dbt build --profiles-dir .

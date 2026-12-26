@@ -1,0 +1,8 @@
+name: taxi
+profile: taxi
+model-paths: [models]
+test-paths: [tests]
+models:
+  taxi:
+    staging: {+materialized: view}
+    marts: {+materialized: table}

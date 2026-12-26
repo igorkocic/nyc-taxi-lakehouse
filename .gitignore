@@ -1,0 +1,6 @@
+data/
+warehouse.duckdb
+target/
+logs/
+__pycache__/
+.user.yml
